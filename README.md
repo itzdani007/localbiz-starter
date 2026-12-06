@@ -17,6 +17,10 @@ LocalBiz Starter is built with plain HTML, CSS and JavaScript. It includes a con
 - No framework, build step, external font or runtime dependency
 - MIT licensed
 
+## Website Generator
+
+A browser-based tool is available at [generator/](generator/). Run the local server from the repository root and open `http://localhost:8000/generator/`. Enter business details, edit services, review the content preview and download a generated `config.js` for the General or Electrician template. All data stays in the browser; this MVP does not upload data, generate a complete ZIP or deploy websites. See [generator documentation](generator/README.md).
+
 ## Templates
 
 | Template | Path | Status |
@@ -84,12 +88,12 @@ Read the [Electrician Template guide](templates/electrician/README.md) for custo
 
 - [Customization guide](docs/customization.md)
 - [Deployment guide](docs/deployment.md)
-- [Electrician template](templates/electrician/README.md)
+- [Electrician template](templates/electrician/README.md)\n- [Website Generator](generator/README.md)
 - [Contributing guidelines](CONTRIBUTING.md)
 
 ## Checks
 
-GitHub Actions checks JavaScript syntax and verifies local assets and core project files for both the root starter and the electrician template.
+GitHub Actions checks JavaScript syntax and verifies local assets and core project files for the root starter, electrician template and generator.
 
 ## License
 
