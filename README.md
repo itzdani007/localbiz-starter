@@ -2,52 +2,50 @@
 
 A lightweight, dependency-free website starter for freelancers and developers building websites for local service businesses.
 
-LocalBiz Starter is designed to be easy to customize with basic HTML, CSS and JavaScript. Business content and contact details live in one configuration file, while the layout and behavior remain reusable.
+LocalBiz Starter uses plain HTML, CSS and JavaScript. Business details and page content are configured in one file, keeping the template reusable and approachable for beginners.
 
 ## Features
 
 - Responsive layout for mobile, tablet and desktop
 - Central business configuration in `js/config.js`
-- Service cards generated from configuration data
-- Accessible navigation with a mobile menu
+- Service cards and contact-form options generated from one services list
+- Accessible mobile navigation and keyboard focus styles
 - Quote-request form that prepares a WhatsApp message draft
 - Basic LocalBusiness structured data (JSON-LD)
 - SEO and Open Graph starter metadata
-- No framework, build step, external font, or runtime dependency
+- No framework, build step, external font or runtime dependency
 - MIT licensed
 
 ## Quick start
 
-1. Download or clone this repository.
+1. Clone or download this repository.
 2. Open `js/config.js`.
-3. Replace all placeholder business information with accurate, authorized details.
-4. Add, edit, or remove entries in the `services` array.
-5. Set `whatsappNumber` to the international number without `+`, spaces, or punctuation.
-6. Update the page title, description, canonical website URL, and social metadata in `index.html`.
-7. Open `index.html` in a browser or run a local server.
-
-For example, with Python installed:
+3. Replace every placeholder with accurate, authorized business information.
+4. Edit the `content` object and `services` array.
+5. Set `whatsappNumber` to the international number using digits only, including the country code.
+6. Update the title and metadata in `index.html`.
+7. Preview locally:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Open `http://localhost:8000`.
 
 ## Project structure
 
 ```text
 .
-├── assets/
-│   └── favicon.svg
-├── css/
-│   └── style.css
+├── .github/workflows/ci.yml
+├── assets/favicon.svg
+├── css/style.css
 ├── docs/
 │   ├── customization.md
 │   └── deployment.md
 ├── js/
 │   ├── config.js
 │   └── main.js
+├── tests/check_project.py
 ├── .gitignore
 ├── CONTRIBUTING.md
 ├── index.html
@@ -57,20 +55,22 @@ Then visit `http://localhost:8000`.
 
 ## Important notes
 
-- The contact form does not submit data to a server or store visitor information. It opens WhatsApp with a pre-filled draft that the visitor must review and send.
+- The contact form does not send data to a server or store visitor information. It opens WhatsApp with a pre-filled draft that the visitor must review and send.
 - A valid WhatsApp number is required. Do not publish personal numbers without permission.
 - Replace all placeholder text and metadata before deploying.
-- Do not add fabricated testimonials, star ratings, certifications, guarantees, addresses, or business claims.
-- The starter does not include analytics, cookies, a backend, booking, payments, or spam protection.
+- Do not add fabricated testimonials, star ratings, certifications, guarantees, addresses or business claims.
+- The starter does not include analytics, cookies, a backend, booking, payments or spam protection.
 - If you add a backend or third-party services, document their data handling and applicable privacy requirements.
 
-## Browser support
+## Documentation
 
-The project uses standard HTML, CSS and modern JavaScript supported by current evergreen browsers.
+- [Customization guide](docs/customization.md)
+- [Deployment guide](docs/deployment.md)
+- [Contributing guidelines](CONTRIBUTING.md)
 
-## Contributing
+## Checks
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+A GitHub Actions workflow runs a lightweight check to confirm local assets and core project files are present on pushes and pull requests.
 
 ## License
 
