@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="Build a customized local business website configuration with LocalBiz Starter.">
+  <title>Website Generator | LocalBiz Starter</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../"><span class="mark">LB</span> LocalBiz Starter</a><a href="https://github.com/itzdani007/localbiz-starter">GitHub ↗</a></header>
+  <main class="shell">
+    <section class="intro"><p class="eyebrow">LOCALBIZ STARTER · EARLY ACCESS</p><h1>Your next local business website, <span>configured in minutes.</span></h1><p>Enter the business details, preview the content and download a ready-to-use configuration file for one of the starter templates. Nothing is uploaded or saved to a server.</p></section>
+    <div class="workspace">
+      <form id="builder" class="builder">
+        <div class="step-heading"><span>01 / TEMPLATE</span><h2>Choose your starting point</h2></div>
+        <label for="template">Website template</label><select id="template"><option value="electrician">Electrician</option><option value="general">General local business</option></select>
+        <div class="step-heading"><span>02 / BUSINESS</span><h2>Business information</h2></div>
+        <div class="two"><div><label for="name">Business name *</label><input id="name" required maxlength="80" value="Your Business"></div><div><label for="category">Business category</label><input id="category" maxlength="60" value="Electrician"></div></div>
+        <div class="two"><div><label for="phone">Phone (display)</label><input id="phone" maxlength="40" placeholder="+39 333 123 4567"></div><div><label for="phoneIntl">Phone (international)</label><input id="phoneIntl" maxlength="25" placeholder="+393331234567"></div></div>
+        <div class="two"><div><label for="email">Public email</label><input id="email" type="email" maxlength="120" placeholder="info@example.com"></div><div><label for="whatsapp">WhatsApp number</label><input id="whatsapp" maxlength="25" placeholder="393331234567"><small>Digits only, including country code.</small></div></div>
+        <div class="two"><div><label for="city">City</label><input id="city" maxlength="80" placeholder="Rome"></div><div><label for="region">Region / State</label><input id="region" maxlength="80" placeholder="Lazio"></div></div>
+        <label for="area">Service area</label><input id="area" maxlength="120" value="Your local area">
+        <div class="step-heading"><span>03 / CONTENT</span><h2>Make it sound like the business</h2></div>
+        <label for="headline">Main headline *</label><input id="headline" required maxlength="140" value="Powering your home. Taking care of the details.">
+        <label for="description">Short introduction</label><textarea id="description" rows="3" maxlength="350">Professional local service, clear advice and practical solutions for your property.</textarea>
+        <label for="about">About the business</label><textarea id="about" rows="3" maxlength="500">Introduce the business, its experience and the way it works. Only include claims approved by the business owner.</textarea>
+        <div class="step-heading"><span>04 / SERVICES</span><h2>What does the business offer?</h2></div>
+        <div id="services" class="service-fields"></div>
+        <button type="button" class="add-service" id="add-service">+ Add a service</button>
+        <div class="actions"><button class="primary" type="submit">Generate configuration ↓</button><button type="button" class="secondary" id="download">Download config.js</button></div>
+        <p class="notice" id="status" role="status" aria-live="polite">Your information stays in this browser tab. It is not sent to LocalBiz Starter.</p>
+      </form>
+      <aside class="preview-wrap"><div class="preview-head"><div><span>LIVE PREVIEW</span><strong id="preview-name">Your Business</strong></div><span class="live-dot">● LOCAL</span></div><div class="preview" id="preview"><div class="preview-hero"><span id="preview-category">ELECTRICAL SERVICES</span><h2 id="preview-headline">Powering your home. Taking care of the details.</h2><p id="preview-description">Professional local service, clear advice and practical solutions for your property.</p><span class="preview-button">Request a quote ↗</span></div><div class="preview-body"><small>OUR SERVICES</small><div id="preview-services"></div></div><div class="preview-foot"><strong id="preview-footer">Your Business</strong><span id="preview-area">Your local area</span></div></div><p class="preview-help">This is a content preview, not a pixel-perfect rendering of the selected website template.</p><div class="download-card"><strong>What happens next?</strong><p>Download <code>config.js</code>, replace the matching configuration file in your chosen template folder, then preview and test the website locally.</p><a href="../templates/electrician/README.md">Read template setup guide ↗</a></div></aside>
+    </div>
+    <footer>LocalBiz Starter · Open source under the MIT License · <a href="../LICENSE">License</a></footer>
+  </main>
+</body>
+</html>
