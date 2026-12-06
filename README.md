@@ -1,52 +1,69 @@
 # LocalBiz Starter
 
-A lightweight, dependency-free website starter for freelancers and developers building websites for local service businesses.
+A lightweight, dependency-free website starter for freelancers and developers building websites for local businesses.
 
-LocalBiz Starter uses plain HTML, CSS and JavaScript. Business details and page content are configured in one file, keeping the template reusable and approachable for beginners.
+LocalBiz Starter is built with plain HTML, CSS and JavaScript. It includes a configurable starter site and a growing collection of standalone industry templates. Each template can be previewed, customized and deployed independently.
 
 ## Features
 
-- Responsive layout for mobile, tablet and desktop
-- Central business configuration in `js/config.js`
-- Service cards and contact-form options generated from one services list
-- Accessible mobile navigation and keyboard focus styles
-- Quote-request form that prepares a WhatsApp message draft
-- Basic LocalBusiness structured data (JSON-LD)
+- Responsive, mobile-first layouts
+- Reusable templates organized by industry
+- Centralized business configuration in JavaScript
+- Service cards generated from configuration
+- Accessible navigation and keyboard focus styles
+- Optional WhatsApp quote-request flow (visitor reviews and sends the draft)
+- Basic Schema.org structured data
 - SEO and Open Graph starter metadata
 - No framework, build step, external font or runtime dependency
 - MIT licensed
 
-## Quick start
+## Templates
 
-1. Clone or download this repository.
-2. Open `js/config.js`.
-3. Replace every placeholder with accurate, authorized business information.
-4. Edit the `content` object and `services` array.
-5. Set `whatsappNumber` to the international number using digits only, including the country code.
-6. Update the title and metadata in `index.html`.
-7. Preview locally:
+| Template | Path | Status |
+| --- | --- | --- |
+| General local business starter | Repository root | Available |
+| Electrician | [templates/electrician](templates/electrician/) | Available |
+| Plumber | Planned | Not started |
+| Restaurant | Planned | Not started |
+
+### Preview the electrician template
+
+From the repository root, run:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`.
+Open [http://localhost:8000/templates/electrician/](http://localhost:8000/templates/electrician/).
+
+Read the [Electrician Template guide](templates/electrician/README.md) for customization and launch instructions.
+
+## Quick start: general starter
+
+1. Open `js/config.js`.
+2. Replace placeholders with accurate, authorized business information.
+3. Edit the `content` object and `services` array.
+4. Set `whatsappNumber` to an approved international number using digits only, including country code.
+5. Update the title and metadata in `index.html`.
+6. Preview with the local server command above.
 
 ## Project structure
 
 ```text
 .
 ├── .github/workflows/ci.yml
-├── assets/favicon.svg
-├── css/style.css
+├── assets/
+├── css/
 ├── docs/
-│   ├── customization.md
-│   └── deployment.md
 ├── js/
-│   ├── config.js
-│   └── main.js
-├── tests/check_project.py
-├── .gitignore
+├── templates/
+│   └── electrician/
+│       ├── config.js
+│       ├── index.html
+│       ├── main.js
+│       ├── README.md
+│       └── styles.css
+├── tests/
 ├── CONTRIBUTING.md
 ├── index.html
 ├── LICENSE
@@ -55,22 +72,24 @@ Open `http://localhost:8000`.
 
 ## Important notes
 
-- The contact form does not send data to a server or store visitor information. It opens WhatsApp with a pre-filled draft that the visitor must review and send.
-- A valid WhatsApp number is required. Do not publish personal numbers without permission.
-- Replace all placeholder text and metadata before deploying.
-- Do not add fabricated testimonials, star ratings, certifications, guarantees, addresses or business claims.
+- The contact forms prepare WhatsApp message drafts; they do not send messages automatically or store submissions.
+- Configure a WhatsApp number only with the business owner's permission.
+- Replace all placeholder text, metadata and demo branding before deploying a client website.
+- Do not publish fabricated testimonials, star ratings, certifications, guarantees, addresses or business claims.
 - The starter does not include analytics, cookies, a backend, booking, payments or spam protection.
 - If you add a backend or third-party services, document their data handling and applicable privacy requirements.
+- The electrician template's "Volt & Co." name and illustration are demo placeholders, not a real business endorsement.
 
 ## Documentation
 
 - [Customization guide](docs/customization.md)
 - [Deployment guide](docs/deployment.md)
+- [Electrician template](templates/electrician/README.md)
 - [Contributing guidelines](CONTRIBUTING.md)
 
 ## Checks
 
-A GitHub Actions workflow runs a lightweight check to confirm local assets and core project files are present on pushes and pull requests.
+GitHub Actions checks JavaScript syntax and verifies local assets and core project files for both the root starter and the electrician template.
 
 ## License
 
