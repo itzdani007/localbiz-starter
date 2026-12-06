@@ -27,5 +27,7 @@ jobs:
         run: |
           node --check js/config.js
           node --check js/main.js
-      - name: Check local assets and required files
+          node --check templates/electrician/config.js
+          node --check templates/electrician/main.js
+      - name: Check pages, local assets and documentation
         run: python tests/check_project.py
