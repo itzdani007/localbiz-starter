@@ -1,37 +1,11 @@
 # LocalBiz Starter Website Generator
 
-A browser-based configuration generator for the root LocalBiz Starter website and the Electrician template.
+A no-build browser website builder with five business types, accent colour and typography customization, a live iframe preview, local SEO copy suggestions, standalone HTML export and complete ZIP export. The ZIP contains index.html and README.md.
 
-## Run locally
-
-From the repository root:
-
-```bash
-python -m http.server 8000
-```
-
-Open [http://localhost:8000/generator/](http://localhost:8000/generator/).
-
-## How to use
-
-1. Choose either Electrician or General local business.
-2. Enter accurate business contact details and approved website copy.
-3. Add, edit or remove services.
-4. Review the live content preview.
-5. Select **Generate configuration** or **Download config.js**.
-6. Replace the existing configuration file in the selected template folder with the downloaded file.
-7. Run the website locally and test every link and contact action before deployment.
-
-For Electrician, replace `templates/electrician/config.js`. For General local business, replace `js/config.js`.
+## Run
+From the repository root run `python -m http.server 8000`, then open `http://localhost:8000/generator/`.
 
 ## Privacy and limitations
+All generation runs in the browser. No business details are uploaded and no external API is called. SEO text is a local suggestion, not live keyword research or a ranking guarantee. The exported website is static HTML; it does not include booking, payments, analytics, a backend or a form database. Review every claim, link and image right before publishing.
 
-All generator logic runs locally in the visitor's browser. The form does not submit business information to a server, and the generator does not use cookies, analytics or external APIs. The downloaded file is generated on-device.
-
-The preview is a content preview, not a full live rendering of the selected template. This first version generates configuration files; it does not yet package a complete website ZIP or deploy a site.
-
-Never publish unverified claims, personal contact information without permission, fabricated testimonials or unlicensed images. The user is responsible for reviewing the generated configuration and testing the final site.
-
-## License
-
-MIT. See the repository root LICENSE.
+See `docs/deployment.md` for hosting instructions. MIT License.
