@@ -1,127 +1,21 @@
 (() => {
-  "use strict";
-  const $ = (id) => document.getElementById(id);
-  const fields = ["name","category","phone","phoneIntl","email","whatsapp","city","region","area","headline","description","about"];
-  let serviceCount = 0;
-  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const readServices = () => [...$("services").querySelectorAll(".service-row")].map((row) => ({
-    title: row.querySelector("[data-title]").value.trim(),
-    description: row.querySelector("[data-description]").value.trim()
-  })).filter((service) => service.title);
-  function addService(title="", description="") {
-    serviceCount += 1;
-    const row = document.createElement("div");
-    row.className = "service-row";
-    row.innerHTML = `<div class="row-head"><span>SERVICE ${String(serviceCount).padStart(2,"0")}</span><button type="button" aria-label="Remove service">Remove ×</button></div><label>Service name</label><input data-title maxlength="80" required><label>Description</label><textarea data-description rows="2" maxlength="220"></textarea>`;
-    row.querySelector("[data-title]").value = title;
-    row.querySelector("[data-description]").value = description;
-    row.querySelector("button").addEventListener("click", () => { row.remove(); updatePreview(); });
-    row.querySelectorAll("input,textarea").forEach((input) => input.addEventListener("input", updatePreview));
-    $("services").append(row);
-    updatePreview();
-  }
-  function values() {
-    const data = Object.fromEntries(fields.map((id) => [id,$(id).value.trim()]));
-    data.services = readServices();
-    return data;
-  }
-  function updatePreview() {
-    const d = values();
-    $("preview-name").textContent = d.name || "Your Business";
-    $("preview-footer").textContent = d.name || "Your Business";
-    $("preview-category").textContent = (d.category || "LOCAL BUSINESS").toUpperCase();
-    $("preview-headline").textContent = d.headline || "Your business headline";
-    $("preview-description").textContent = d.description || "A short introduction to your business.";
-    $("preview-area").textContent = d.area || "Your local area";
-    $("preview-services").replaceChildren();
-    d.services.forEach((service) => {
-      const item = document.createElement("div");
-      item.className = "preview-service";
-      const strong = document.createElement("strong");
-      strong.textContent = service.title;
-      const span = document.createElement("span");
-      span.textContent = service.description;
-      item.append(strong,span);
-      $("preview-services").append(item);
-    });
-  }
-  function makeConfig() {
-    const d = values();
-    const business = {
-      name:d.name || "Your Business",
-      category:d.category || "LocalBusiness",
-      phoneDisplay:d.phone,
-      phoneInternational:d.phoneIntl,
-      email:d.email,
-      city:d.city,
-      region:d.region,
-      country:"",
-      serviceArea:d.area,
-      website:"",
-      whatsappNumber:d.whatsapp.replace(/\D/g,"")
-    };
-    const services = d.services.length ? d.services : [{title:"Add a service",description:"Replace this placeholder with an accurate service description."}];
-    let config;
-    if ($("template").value === "electrician") {
-      config = {
-        business,
-        content:{
-          eyebrow:`${(d.category || "LOCAL BUSINESS").toUpperCase()} · ${(d.area || "YOUR LOCAL AREA").toUpperCase()}`,
-          headline:d.headline,
-          description:d.description,
-          servicesIntro:"Choose the service you need. We will discuss the details and next steps with you.",
-          aboutTitle:"A straightforward, professional local service.",
-          aboutText:d.about
-        },
-        services
-      };
-    } else {
-      config = {
-        business,
-        content:{
-          eyebrow:"LOCAL SERVICE · CLEAR COMMUNICATION",
-          headline:d.headline,
-          description:d.description,
-          servicesIntro:"Explore the services available and get in touch to discuss your needs.",
-          aboutTitle:"A local business built around doing the job properly.",
-          aboutText:d.about,
-          aboutNote:"Clear communication · Helpful service · Local support"
-        },
-        services,
-        messaging:{enabled:true,intro:"Hello, I would like to ask about your services."}
-      };
-    }
-    return "/* Generated with LocalBiz Starter Website Generator. Review all details before publishing. */\nwindow." + ($("template").value === "electrician" ? "ELECTRICIAN_SITE" : "LOCALBIZ_CONFIG") + " = " + JSON.stringify(config,null,2) + ";\n";
-  }
-  function download() {
-    if (!$("builder").reportValidity()) return;
-    const blob = new Blob([makeConfig()],{type:"text/javascript;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "config.js";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    $("status").textContent = "Configuration downloaded. Replace the config.js file in the selected template folder, then test the site locally.";
-  }
-  $("template").addEventListener("change", () => {
-    const electrician = $("template").value === "electrician";
-    $("category").value = electrician ? "Electrician" : "LocalBusiness";
-    $("headline").value = electrician ? "Powering your home. Taking care of the details." : "Reliable help for the things that matter.";
-    updatePreview();
-  });
-  fields.forEach((id) => $(id).addEventListener("input", updatePreview));
-  $("add-service").addEventListener("click", () => addService());
-  $("builder").addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!$("builder").reportValidity()) return;
-    download();
-  });
-  $("download").addEventListener("click", download);
-  addService("Electrical repairs","Fault finding and repair work for common electrical issues.");
-  addService("Lighting installation","Installation and replacement of indoor and outdoor lighting.");
-  addService("Electrical upgrades","Discuss improvements for your electrical system.");
-  updatePreview();
+"use strict";
+const $=id=>document.getElementById(id);
+const fields=["template","accent","font","name","category","phone","phoneIntl","email","whatsapp","city","region","area","headline","description","about","seoTitle","seoDescription","keywords"];
+let count=0;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const services=()=>[...$("services").querySelectorAll(".service-row")].map(r=>({title:r.querySelector("[data-title]").value.trim(),description:r.querySelector("[data-description]").value.trim()})).filter(x=>x.title);
+const data=()=>{const d=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));d.services=services();return d};
+function addService(title="",description=""){count++;const r=document.createElement("div");r.className="service-row";r.innerHTML='<div class="row-head"><b>ITEM '+String(count).padStart(2,"0")+'</b><button type="button">Remove ×</button></div><label>Title</label><input data-title maxlength="80"><label>Description</label><textarea data-description rows="2" maxlength="220"></textarea>';r.querySelector("[data-title]").value=title;r.querySelector("[data-description]").value=description;r.querySelector("button").onclick=()=>{r.remove();render()};r.querySelectorAll("input,textarea").forEach(x=>x.oninput=render);$("services").append(r);render()}
+function html(d){const name=esc(d.name||"Your Business"),cat=esc(d.category||"Local business"),area=esc(d.area||d.city||"Your area"),accent=esc(d.accent||"#19b9ad"),font=d.font==="serif"?"Georgia,serif":d.font==="rounded"?"Trebuchet MS,sans-serif":"system-ui,sans-serif",title=esc((d.seoTitle||name+" | "+cat+" in "+(d.city||"your area")).slice(0,60)),desc=esc((d.seoDescription||d.description||"Contact "+name+" to learn about services.").slice(0,160)),items=d.services.length?d.services:[{title:"Our services",description:"Contact us to learn more."}],cards=items.map((s,i)=>'<article class="card"><small>0'+(i+1)+'</small><h3>'+esc(s.title)+'</h3><p>'+esc(s.description)+'</p></article>').join(""),tel=(d.phoneIntl||d.phone).replace(/[^+\\d]/g,""),wa=d.whatsapp.replace(/\\D/g,""),contact=wa?'<a class="button" href="https://wa.me/'+esc(wa)+'">WhatsApp ↗</a>':tel?'<a class="button" href="tel:'+esc(tel)+'">Call '+esc(d.phone||"us")+'</a>':d.email?'<a class="button" href="mailto:'+esc(d.email)+'">Email us</a>':'';
+const labels={general:"LOCAL SERVICE, PERSONAL APPROACH",electrician:"LOCAL ELECTRICAL SERVICES",plumber:"LOCAL PLUMBING SERVICES",restaurant:"A PLACE TO ENJOY",barber:"PERSONAL CARE, LOCAL STYLE"};
+return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><meta name="description" content="'+desc+'"><meta name="theme-color" content="'+accent+'"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><style>*{box-sizing:border-box}body{margin:0;background:#f5f8f8;color:#182a3a;font:16px/1.6 '+font+'}.nav{padding:18px 7%;background:#102033;color:white;display:flex;justify-content:space-between}.hero{padding:9vw 7%;background:linear-gradient(120deg,#102033,#254b59);color:white}.eyebrow,small{color:'+accent+';font-weight:900;letter-spacing:.12em}.hero h1{max-width:850px;font-size:clamp(2.5rem,6vw,5.4rem);line-height:1.04;margin:16px 0}.hero p{max-width:650px;color:#cad6dc}.button{display:inline-block;margin-top:16px;padding:12px 18px;background:'+accent+';border-radius:6px;color:#102033;text-decoration:none;font-weight:800}.section{max-width:1120px;margin:auto;padding:65px 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{padding:22px;border:1px solid #e0e7e9;border-radius:10px;background:white}.card h3{margin:12px 0 5px}.card p,.muted{color:#647580}.about{background:#eaf1f1}.contact{background:#102033;color:white}.contact p{color:#cbd6dc}.footer{text-align:center;padding:24px;color:#71818c;font-size:.8rem}</style></head><body><header class="nav"><strong>'+name+'</strong><span>'+cat+'</span></header><main><section class="hero"><p class="eyebrow">'+esc(labels[d.template]||labels.general)+' · '+area.toUpperCase()+'</p><h1>'+esc(d.headline||"Welcome")+'</h1><p>'+esc(d.description)+'</p>'+contact+'</section><section class="section"><p class="eyebrow">WHAT WE OFFER</p><h2>Services and solutions</h2><div class="grid">'+cards+'</div></section><section class="about"><div class="section"><p class="eyebrow">ABOUT US</p><h2>'+name+'</h2><p>'+esc(d.about)+'</p></div></section><section class="contact"><div class="section"><p class="eyebrow">GET IN TOUCH</p><h2>Let's talk about what you need.</h2><p>'+area+'</p><p>'+esc(d.phone)+' '+esc(d.email)+'</p>'+contact+'</div></section></main><footer class="footer">© '+new Date().getFullYear()+' '+name+'. All rights reserved.</footer></body></html>'}
+function render(){const d=data();$("preview-name").textContent=d.name||"Your Business";$("site-preview").srcdoc=html(d)}
+function seo(){const d=data(),place=d.city||d.area||"your area",cat=d.category||"local business",name=d.name||"Your Business";$("seoTitle").value=(name+" | "+cat+" in "+place).slice(0,60);$("seoDescription").value=("Looking for "+cat.toLowerCase()+" in "+place+"? Contact "+name+" to learn about services and availability.").slice(0,160);$("keywords").value=[cat.toLowerCase()+" "+place,name+" "+place,cat.toLowerCase()+" near me"].join(", ");$("seo-status").textContent="Suggestions created locally. Verify accuracy before publishing.";render()}
+function crc(b){let c=-1;for(const x of b){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^-1)>>>0}
+function makeZip(files){const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;for(const f of files){const n=enc.encode(f.name),b=enc.encode(f.content),c=crc(b),l=new Uint8Array(30+n.length),v=new DataView(l.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,c,true);v.setUint32(18,b.length,true);v.setUint32(22,b.length,true);v.setUint16(26,n.length,true);l.set(n,30);locals.push(l,b);const z=new Uint8Array(46+n.length),w=new DataView(z.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint32(16,c,true);w.setUint32(20,b.length,true);w.setUint32(24,b.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);z.set(n,46);centrals.push(z);offset+=l.length+b.length}const size=centrals.reduce((a,x)=>a+x.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);return new Blob([...locals,...centrals,end],{type:"application/zip"})}
+function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportZip(){if(!$("builder").reportValidity())return;const d=data(),slug=(d.name||"business").toLowerCase().replace(/[^a-z0-9]+/g,"-")||"business";const readme="# "+(d.name||"Business")+" website\\n\\nStatic website generated by LocalBiz Starter. Open index.html or run python -m http.server 8000. Upload the extracted files to GitHub Pages, Netlify or Cloudflare Pages. No build command is required. Review all details, links, claims and image rights before publishing.\\n";save(makeZip([{name:"index.html",content:html(d)},{name:"README.md",content:readme}]),slug+"-website.zip");$("status").textContent="Website ZIP generated. Extract it and follow its README to preview or publish."}
+function preset(){const map={general:["Local business","Reliable help for the things that matter."],electrician:["Electrician","Electrical work, done with care."],plumber:["Plumber","Practical plumbing solutions."],restaurant:["Restaurant & café","Good food. A warm welcome."],barber:["Barber / salon","A sharper look starts here."]};$("category").value=map[$("template").value][0];$("headline").value=map[$("template").value][1];render()}
+fields.forEach(id=>$(id).addEventListener("input",render));$("template").addEventListener("change",preset);$("add-service").onclick=()=>addService();$("seo-generate").onclick=seo;$("download").onclick=exportZip;$("download-html").onclick=()=>{if(!$("builder").reportValidity())return;const d=data();save(new Blob([html(d)],{type:"text/html"}),(d.name||"website").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".html")};addService("Main service","Describe your main service.");addService("Additional service","Describe another service.");render();
 })();
