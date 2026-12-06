@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
     ROOT / "index.html",
     ROOT / "templates" / "electrician" / "index.html",
+    ROOT / "generator" / "index.html",
 ]
 REQUIRED_ROOT_FILES = ("README.md", "LICENSE", "CONTRIBUTING.md")
 
@@ -40,7 +41,7 @@ def main():
         if not (ROOT / relative).is_file():
             errors.append(f"Missing required project file: {relative}")
 
-    for relative in ("templates/electrician/README.md", "docs/customization.md", "docs/deployment.md"):
+    for relative in ("templates/electrician/README.md", "generator/README.md", "docs/customization.md", "docs/deployment.md"):
         if not (ROOT / relative).is_file():
             errors.append(f"Missing documentation: {relative}")
 
