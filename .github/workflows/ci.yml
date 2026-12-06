@@ -29,5 +29,6 @@ jobs:
           node --check js/main.js
           node --check templates/electrician/config.js
           node --check templates/electrician/main.js
+          node --check generator/app.js
       - name: Check pages, local assets and documentation
         run: python tests/check_project.py
